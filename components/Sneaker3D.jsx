@@ -9,14 +9,26 @@ import {
   Center,
   Float,
 } from "@react-three/drei";
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
+import { useInView } from "framer-motion";
 import ShoeModel from "@/components/ShoeModel";
 
 // Hero showcase: the real sneaker model, auto-framed, drag-to-rotate, with a
 // cloud of volt sparkles behind it for depth.
-export default function Sneaker3D({ colorway }) {
+// PERF: pauses its render loop when scrolled out of view, and dpr is capped at
+// 1.5 so it stays smooth on mobile GPUs (incl. phones in desktop-site mode).
+export default function Sneaker3D({ colorway, model, scale = 1.5, hide }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "150px 0px" });
+
   return (
-    <Canvas shadows camera={{ position: [0, 0.5, 5], fov: 40 }} dpr={[1, 2]}>
+    <div ref={ref} className="h-full w-full">
+    <Canvas
+      shadows
+      camera={{ position: [0, 0.5, 5], fov: 40 }}
+      dpr={[1, 1.5]}
+      frameloop={inView ? "always" : "demand"}
+    >
       <ambientLight intensity={0.75} />
       <directionalLight
         position={[5, 8, 5]}
@@ -40,9 +52,9 @@ export default function Sneaker3D({ colorway }) {
 
       <Suspense fallback={null}>
         <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
-          <group scale={1.5}>
+          <group scale={scale}>
             <Center>
-              <ShoeModel colorway={colorway} />
+              <ShoeModel model={model} colorway={colorway} hide={hide} />
             </Center>
           </group>
         </Float>
@@ -62,11 +74,12 @@ export default function Sneaker3D({ colorway }) {
         makeDefault
         enableZoom={false}
         enablePan={false}
-        autoRotate
+        autoRotate={inView}
         autoRotateSpeed={1.2}
         minPolarAngle={Math.PI / 3}
         maxPolarAngle={Math.PI / 1.9}
       />
     </Canvas>
+    </div>
   );
 }

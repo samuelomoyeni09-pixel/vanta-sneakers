@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { RotateCcw } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { products } from "@/lib/products";
 import { useColorway } from "@/lib/store";
 
 // WebGL must load in the browser only, so disable SSR for the 3D scene.
@@ -21,7 +20,8 @@ const fadeUp = {
 };
 
 export default function Hero() {
-  const { activeId, setActiveId, activeProduct } = useColorway();
+  const { shoeTypes, activeType, activeProduct, productId, selectProduct, selectType } =
+    useColorway();
 
   return (
     <section
@@ -37,7 +37,7 @@ export default function Hero() {
           custom={0}
           className="inline-block rounded-full border border-volt/30 bg-volt/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-volt"
         >
-          New Drop — VANTA Flux
+          {activeType.products.length} colorways · 3D
         </motion.span>
 
         <motion.h1
@@ -62,16 +62,40 @@ export default function Hero() {
           custom={2}
           className="mx-auto mt-6 max-w-md text-lg text-muted-foreground md:mx-0"
         >
-          Precision-built silhouettes with responsive cushioning. Spin the shoe,
-          switch the colorway, and find your pair.
+          Two silhouettes, spun in real 3D. Pick a style, switch the colorway,
+          and find your pair.
         </motion.p>
 
+        {/* Shoe-type selector */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="show"
           custom={3}
-          className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start"
+          className="mt-8 flex justify-center gap-2 md:justify-start"
+        >
+          {shoeTypes.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => selectType(t.id)}
+              className={cn(
+                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                activeType.id === t.id
+                  ? "border-volt bg-volt text-black"
+                  : "border-border text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {t.name}
+            </button>
+          ))}
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={4}
+          className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start"
         >
           <motion.a
             href="#collection"
@@ -91,25 +115,25 @@ export default function Hero() {
           </motion.a>
         </motion.div>
 
-        {/* Colorway picker */}
+        {/* Colorway picker (for the active type) */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          custom={4}
-          className="mt-10 flex items-center justify-center gap-3 md:justify-start"
+          custom={5}
+          className="mt-8 flex items-center justify-center gap-3 md:justify-start"
         >
           <span className="text-xs uppercase tracking-widest text-muted-foreground">
             Colorway
           </span>
-          {products.map((p) => (
+          {activeType.products.map((p) => (
             <button
               key={p.id}
-              onClick={() => setActiveId(p.id)}
+              onClick={() => selectProduct(p.id)}
               aria-label={p.name}
               className={cn(
                 "h-7 w-7 rounded-full border-2 transition-transform hover:scale-110",
-                activeId === p.id
+                productId === p.id
                   ? "border-volt ring-2 ring-volt/40"
                   : "border-white/20"
               )}
@@ -127,7 +151,12 @@ export default function Hero() {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative h-[440px] w-full scroll-mt-24 overflow-hidden rounded-3xl border border-border bg-[radial-gradient(circle_at_50%_42%,#26240f,#0a0a0a_72%)] md:h-[540px]"
       >
-        <Sneaker3D colorway={activeProduct.colorway} />
+        <Sneaker3D
+          model={activeType.model}
+          scale={activeType.heroScale}
+          hide={activeType.hide}
+          colorway={activeProduct.colorway}
+        />
 
         {/* Live product label */}
         <div className="pointer-events-none absolute left-5 top-5">

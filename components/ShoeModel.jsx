@@ -5,28 +5,42 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo } from "react";
 import * as THREE from "three";
 
-const MODEL = "/models/shoe.glb";
-
-// Shared sneaker model. The same .glb powers the hero and every product card;
-// geometry is cached by useGLTF while each instance clones its own materials so
-// it can be tinted to a different colorway. Colors lerp for a smooth swap.
-export default function ShoeModel({ colorway }) {
-  const { scene } = useGLTF(MODEL, true);
+// Shared sneaker loader. Any .glb can be passed via `model`; geometry is cached
+// by useGLTF while each instance clones its own materials so it can be tinted to
+// a different colorway (keyed by the model's material names). Colors lerp on swap.
+export default function ShoeModel({ model = "/models/shoe.glb", colorway, hide = [] }) {
+  const { scene } = useGLTF(model, true);
 
   // Deep-clone the scene so this instance owns its materials (geometry stays shared).
+  // Initial colors are applied here so the first render is already correct — needed
+  // because off-screen cards pause their render loop (no frames to lerp on).
   const cloned = useMemo(() => {
     const root = scene.clone(true);
+    const remove = [];
     root.traverse((o) => {
       if (o.isMesh) {
+        // Drop unwanted parts a downloaded model may include (e.g. a ground
+        // plane). REMOVE rather than hide, so <Center> doesn't count them.
+        if (hide.includes(o.material?.name)) {
+          remove.push(o);
+          return;
+        }
         o.material = o.material.clone();
         o.material.metalness = 0.15;
         o.material.roughness = 0.7;
         o.material.envMapIntensity = 0.55;
+        const hex = colorway[o.material.name];
+        if (hex) o.material.color.set(hex);
+        o.material.emissive.set(colorway.emissive?.[o.material.name] || "#000000");
+        o.material.emissiveIntensity = 0.9;
         o.castShadow = true;
         o.receiveShadow = true;
       }
     });
+    remove.forEach((o) => o.parent?.remove(o));
     return root;
+    // colorway is read once at mount for initial colors; useFrame lerp handles later changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 
   // Collect the tintable materials once.
@@ -71,4 +85,5 @@ export default function ShoeModel({ colorway }) {
   return <primitive object={cloned} />;
 }
 
-useGLTF.preload(MODEL, true);
+useGLTF.preload("/models/shoe.glb", true);
+useGLTF.preload("/models/hightop.glb", true);

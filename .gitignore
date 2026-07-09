@@ -10,3 +10,5 @@ npm-debug.log*
 
 # local launcher (machine-specific path)
 Start VANTA Website.bat
+
+.vercel
