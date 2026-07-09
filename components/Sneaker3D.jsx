@@ -1,0 +1,72 @@
+"use client";
+
+import { Canvas } from "@react-three/fiber";
+import {
+  OrbitControls,
+  Environment,
+  ContactShadows,
+  Sparkles,
+  Center,
+  Float,
+} from "@react-three/drei";
+import { Suspense } from "react";
+import ShoeModel from "@/components/ShoeModel";
+
+// Hero showcase: the real sneaker model, auto-framed, drag-to-rotate, with a
+// cloud of volt sparkles behind it for depth.
+export default function Sneaker3D({ colorway }) {
+  return (
+    <Canvas shadows camera={{ position: [0, 0.5, 5], fov: 40 }} dpr={[1, 2]}>
+      <ambientLight intensity={0.75} />
+      <directionalLight
+        position={[5, 8, 5]}
+        intensity={2}
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+      />
+      {/* White rim/back light so dark colorways (Eclipse, Apex) read against the dark panel */}
+      <directionalLight position={[-5, 4, -6]} intensity={2.6} />
+      <pointLight position={[-6, 2, -4]} intensity={18} color="#c6ff00" />
+      <spotLight position={[4, 6, 3]} angle={0.5} penumbra={1} intensity={8} />
+
+      <Sparkles
+        count={45}
+        scale={[9, 6, 5]}
+        size={3}
+        speed={0.4}
+        opacity={0.7}
+        color="#c6ff00"
+      />
+
+      <Suspense fallback={null}>
+        <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
+          <group scale={1.5}>
+            <Center>
+              <ShoeModel colorway={colorway} />
+            </Center>
+          </group>
+        </Float>
+        <Environment preset="city" />
+      </Suspense>
+
+      <ContactShadows
+        position={[0, -1.3, 0]}
+        opacity={0.45}
+        scale={14}
+        blur={2.6}
+        far={4}
+        color="#000000"
+      />
+
+      <OrbitControls
+        makeDefault
+        enableZoom={false}
+        enablePan={false}
+        autoRotate
+        autoRotateSpeed={1.2}
+        minPolarAngle={Math.PI / 3}
+        maxPolarAngle={Math.PI / 1.9}
+      />
+    </Canvas>
+  );
+}
