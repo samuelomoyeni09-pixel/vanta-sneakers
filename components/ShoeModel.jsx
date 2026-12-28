@@ -5,11 +5,14 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo } from "react";
 import * as THREE from "three";
 
+// Served from our own site (public/draco), not a third-party server.
+export const DRACO = "/draco/";
+
 // Shared sneaker loader. Any .glb can be passed via `model`; geometry is cached
 // by useGLTF while each instance clones its own materials so it can be tinted to
 // a different colorway (keyed by the model's material names). Colors lerp on swap.
 export default function ShoeModel({ model = "/models/shoe.glb", colorway, hide = [] }) {
-  const { scene } = useGLTF(model, true);
+  const { scene } = useGLTF(model, DRACO);
 
   // Deep-clone the scene so this instance owns its materials (geometry stays shared).
   // Initial colors are applied here so the first render is already correct — needed
@@ -85,5 +88,4 @@ export default function ShoeModel({ model = "/models/shoe.glb", colorway, hide =
   return <primitive object={cloned} />;
 }
 
-useGLTF.preload("/models/shoe.glb", true);
-useGLTF.preload("/models/hightop.glb", true);
+useGLTF.preload("/models/shoe.glb", DRACO);

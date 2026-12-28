@@ -18,8 +18,8 @@ export default function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      initial={false}
+      animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-md"
     >

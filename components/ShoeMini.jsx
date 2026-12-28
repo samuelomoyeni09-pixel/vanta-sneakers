@@ -28,11 +28,11 @@ export default function ShoeMini({ colorway, model, scale = 1.9, hide }) {
 
         <Suspense fallback={null}>
           <group scale={scale}>
-            <Center>
+            <Center key={model}>
               <ShoeModel model={model} colorway={colorway} hide={hide} />
             </Center>
           </group>
-          <Environment preset="city" />
+          <Environment files="/hdr/city.hdr" />
         </Suspense>
 
         <OrbitControls

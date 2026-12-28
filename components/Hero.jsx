@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -11,9 +12,8 @@ import { useColorway } from "@/lib/store";
 const Sneaker3D = dynamic(() => import("@/components/Sneaker3D"), { ssr: false });
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   show: (i = 0) => ({
-    opacity: 1,
     y: 0,
     transition: { delay: 0.12 * i, duration: 0.6, ease: "easeOut" },
   }),
@@ -22,6 +22,7 @@ const fadeUp = {
 export default function Hero() {
   const { shoeTypes, activeType, activeProduct, productId, selectProduct, selectType } =
     useColorway();
+  const [ready, setReady] = useState(false);
 
   return (
     <section
@@ -146,12 +147,26 @@ export default function Hero() {
       {/* Right: 3D showcase */}
       <motion.div
         id="viewer"
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={{ scale: 0.92 }}
+        animate={{ scale: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative h-[440px] w-full scroll-mt-24 overflow-hidden rounded-3xl border border-border bg-[radial-gradient(circle_at_50%_42%,#26240f,#0a0a0a_72%)] md:h-[540px]"
       >
+        {/* Still picture of the default shoe, shown until the 3D one is drawn.
+            Full height + centred, so it lines up with the 3D view at any width. */}
+        {productId === "eclipse" && (
+          <img
+            src="/posters/eclipse.webp"
+            alt="VANTA Eclipse sneaker"
+            fetchPriority="high"
+            className={cn(
+              "pointer-events-none absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-500",
+              ready && "opacity-0"
+            )}
+          />
+        )}
         <Sneaker3D
+          onReady={() => setReady(true)}
           model={activeType.model}
           scale={activeType.heroScale}
           hide={activeType.hide}

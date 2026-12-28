@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import {
   OrbitControls,
   Environment,
@@ -8,16 +8,29 @@ import {
   Sparkles,
   Center,
   Float,
+  useGLTF,
 } from "@react-three/drei";
 import { Suspense, useRef } from "react";
 import { useInView } from "framer-motion";
-import ShoeModel from "@/components/ShoeModel";
+import ShoeModel, { DRACO } from "@/components/ShoeModel";
+
+// Sits inside <Suspense>, so it only runs once the shoe and lighting have loaded.
+// Waits for a drawn frame, then fetches the second shoe so it never slows the first.
+function Ready({ onReady }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    if (++frames.current !== 3) return;
+    onReady?.();
+    useGLTF.preload("/models/hightop.glb", DRACO);
+  });
+  return null;
+}
 
 // Hero showcase: the real sneaker model, auto-framed, drag-to-rotate, with a
 // cloud of volt sparkles behind it for depth.
 // PERF: pauses its render loop when scrolled out of view, and dpr is capped at
 // 1.5 so it stays smooth on mobile GPUs (incl. phones in desktop-site mode).
-export default function Sneaker3D({ colorway, model, scale = 1.5, hide }) {
+export default function Sneaker3D({ colorway, model, scale = 1.5, hide, onReady }) {
   const ref = useRef(null);
   const inView = useInView(ref, { margin: "150px 0px" });
 
@@ -53,12 +66,14 @@ export default function Sneaker3D({ colorway, model, scale = 1.5, hide }) {
       <Suspense fallback={null}>
         <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
           <group scale={scale}>
-            <Center>
+            {/* key: re-centre when the shoe type changes */}
+            <Center key={model}>
               <ShoeModel model={model} colorway={colorway} hide={hide} />
             </Center>
           </group>
         </Float>
-        <Environment preset="city" />
+        <Environment files="/hdr/city.hdr" />
+        <Ready onReady={onReady} />
       </Suspense>
 
       <ContactShadows
