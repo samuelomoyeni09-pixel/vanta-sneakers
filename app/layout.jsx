@@ -1,4 +1,5 @@
 import "./globals.css";
+import SaveForLater from "@/components/SaveForLater";
 
 export const metadata = {
   title: "VANTA — Engineered for the Street",
@@ -15,7 +16,7 @@ export default function RootLayout({ children }) {
           <link key={href} rel="preload" as="fetch" href={href} crossOrigin="anonymous" />
         ))}
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}<SaveForLater /></body>
     </html>
   );
 }
