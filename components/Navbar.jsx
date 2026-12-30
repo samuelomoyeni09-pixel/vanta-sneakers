@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { useBag } from "@/lib/bag";
 
 const links = [
   { label: "Home", href: "#home" },
@@ -15,6 +16,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const bag = useBag();
 
   return (
     <motion.header
@@ -42,18 +44,21 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#collection"
-            className={cn(buttonVariants({ size: "sm" }), "gap-2 font-semibold")}
+          <button
+            onClick={() => bag.setOpen(true)}
+            data-open-bag
+            aria-label={`Open bag, ${bag.count} ${bag.count === 1 ? "item" : "items"}`}
+            className={cn(buttonVariants({ size: "sm" }), "h-10 gap-2 px-4 font-semibold")}
           >
             <ShoppingBag className="h-4 w-4" />
-            Shop
-          </a>
+            Bag
+            {bag.count > 0 && <span className="tabular-nums">{bag.count}</span>}
+          </button>
           {/* Mobile menu toggle */}
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground md:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

@@ -10,7 +10,7 @@ import ShoeModel from "@/components/ShoeModel";
 // PERF: the render loop runs only while the card is on screen (frameloop
 // "always" in view, "demand" out of view = frozen last frame, ~0 GPU). dpr is
 // capped so 4 card canvases don't overwhelm a mobile GPU (desktop-mode phones).
-export default function ShoeMini({ colorway, model, scale = 1.9, hide }) {
+export default function ShoeMini({ colorway, model, scale = 1.9, hide, turn = 0 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { margin: "200px 0px" });
 
@@ -29,7 +29,9 @@ export default function ShoeMini({ colorway, model, scale = 1.9, hide }) {
         <Suspense fallback={null}>
           <group scale={scale}>
             <Center key={model}>
-              <ShoeModel model={model} colorway={colorway} hide={hide} />
+              <group rotation-y={turn}>
+                <ShoeModel model={model} colorway={colorway} hide={hide} />
+              </group>
             </Center>
           </group>
           <Environment files="/hdr/city.hdr" />

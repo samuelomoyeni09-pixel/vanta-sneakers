@@ -2,9 +2,12 @@ import "./globals.css";
 import SaveForLater from "@/components/SaveForLater";
 
 export const metadata = {
+  metadataBase: new URL("https://vanta-sneakers.vercel.app"),
   title: "VANTA — Engineered for the Street",
   description:
     "VANTA premium sneakers. Explore the collection in interactive 3D — Eclipse, Pulse, Apex and Flux. Movement, redefined.",
+  openGraph: { title: "VANTA — Engineered for the Street", description: "Spin the shoe in 3D, pick your colorway and size.", url: "/", siteName: "VANTA", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {

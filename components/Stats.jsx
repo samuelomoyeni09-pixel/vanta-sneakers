@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 const stats = [
-  { value: 48, suffix: "K+", label: "Pairs shipped" },
-  { value: 4, suffix: "", label: "Signature colorways" },
+  { value: 2, suffix: "", label: "Silhouettes" },
+  { value: 8, suffix: "", label: "Colorways" },
   { value: 32, suffix: "mm", label: "VoltFoam stack" },
-  { value: 4.9, suffix: "★", label: "Avg. rating", decimals: 1 },
+  { value: 360, suffix: "°", label: "3D view of every pair" },
 ];
 
 function Counter({ value, suffix, decimals = 0 }) {

@@ -43,7 +43,7 @@ export default function Collection() {
               key={t.id}
               onClick={() => selectType(t.id)}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                "h-11 rounded-full border px-4 text-sm font-medium transition-colors",
                 activeType.id === t.id
                   ? "border-volt bg-volt text-black"
                   : "border-border text-muted-foreground hover:text-foreground"
@@ -80,6 +80,7 @@ export default function Collection() {
                     model={activeType.model}
                     scale={activeType.cardScale}
                     hide={activeType.hide}
+                    turn={activeType.turn}
                     colorway={p.colorway}
                   />
                 </div>
@@ -106,10 +107,14 @@ export default function Collection() {
                   </span>
                 </div>
 
-                <div className="mt-4 flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+                {/* The whole card is clickable; this button is what the keyboard reaches. */}
+                <button
+                  aria-label={`View ${p.name} in 3D`}
+                  className="mt-2 flex h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground"
+                >
                   <Eye className="h-4 w-4" />
-                  View in 3D
-                </div>
+                  View and pick size
+                </button>
               </CardContent>
             </Card>
           </motion.div>

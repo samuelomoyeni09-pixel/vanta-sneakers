@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   OrbitControls,
   Environment,
@@ -26,11 +26,18 @@ function Ready({ onReady }) {
   return null;
 }
 
+// Shrinks the shoe when the panel is narrow, so toe and heel are never cut off.
+// The still picture in Hero.jsx follows the same rule (its height is capped by the panel's width).
+function Fit({ scale, children }) {
+  const width = useThree((s) => s.viewport.width);
+  return <group scale={scale * Math.min(1, width / 3.45)}>{children}</group>;
+}
+
 // Hero showcase: the real sneaker model, auto-framed, drag-to-rotate, with a
 // cloud of volt sparkles behind it for depth.
 // PERF: pauses its render loop when scrolled out of view, and dpr is capped at
 // 1.5 so it stays smooth on mobile GPUs (incl. phones in desktop-site mode).
-export default function Sneaker3D({ colorway, model, scale = 1.5, hide, onReady }) {
+export default function Sneaker3D({ colorway, model, scale = 1.5, hide, turn = 0, onReady }) {
   const ref = useRef(null);
   const inView = useInView(ref, { margin: "150px 0px" });
 
@@ -65,12 +72,14 @@ export default function Sneaker3D({ colorway, model, scale = 1.5, hide, onReady 
 
       <Suspense fallback={null}>
         <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
-          <group scale={scale}>
+          <Fit scale={scale}>
             {/* key: re-centre when the shoe type changes */}
             <Center key={model}>
-              <ShoeModel model={model} colorway={colorway} hide={hide} />
+              <group rotation-y={turn}>
+                <ShoeModel model={model} colorway={colorway} hide={hide} />
+              </group>
             </Center>
-          </group>
+          </Fit>
         </Float>
         <Environment files="/hdr/city.hdr" />
         <Ready onReady={onReady} />

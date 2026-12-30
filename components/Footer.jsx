@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, MessageCircle, Mail, MapPin } from "lucide-react";
+import { MessageCircle, Mail, MapPin } from "lucide-react";
 
 // lucide-react dropped brand marks, so use an inline Instagram glyph.
 function Instagram({ className }) {
@@ -25,17 +24,9 @@ function Instagram({ className }) {
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
+const DROP_LINK = `https://wa.me/2348054965524?text=${encodeURIComponent("Hello VANTA, add me to the list for the next drop.")}`;
+
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setSent(true);
-    setEmail("");
-  };
-
   return (
     <footer id="contact" className="border-t border-border/60">
       {/* Newsletter / drop list */}
@@ -51,36 +42,19 @@ export default function Footer() {
             Get early access to the next drop
           </h2>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-            Join the VANTA list for release dates, restocks, and member-only
-            colorways. No spam — just heat.
+            Send us a message and we&apos;ll tell you about release dates and
+            restocks before anyone else.
           </p>
 
-          {sent ? (
-            <p className="mt-8 font-medium text-volt">
-              You&apos;re on the list. See you at the drop. 🔥
-            </p>
-          ) : (
-            <form
-              onSubmit={submit}
-              className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
-            >
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@email.com"
-                className="h-11 flex-1 rounded-md border border-input bg-background/60 px-4 text-sm outline-none focus:border-volt focus:ring-2 focus:ring-volt/30"
-              />
-              <button
-                type="submit"
-                className={cn(buttonVariants({ size: "lg" }), "gap-2 font-semibold")}
-              >
-                Notify me
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
-          )}
+          <a
+            href={DROP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ size: "lg" }), "mt-8 h-12 gap-2 px-6 font-semibold")}
+          >
+            <MessageCircle className="h-4 w-4" />
+            Join on WhatsApp
+          </a>
         </motion.div>
       </div>
 
@@ -100,13 +74,13 @@ export default function Footer() {
           <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Get in touch
           </h4>
-          <ul className="space-y-3 text-sm">
+          <ul className="text-sm">
             <li>
               <a
                 href="https://wa.me/2348054965524"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-volt"
+                className="flex items-center gap-2 py-2 text-muted-foreground transition-colors hover:text-volt"
               >
                 <MessageCircle className="h-4 w-4" /> +234 805 496 5524
               </a>
@@ -114,7 +88,7 @@ export default function Footer() {
             <li>
               <a
                 href="mailto:samuelomoyeni.09@gmail.com"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-volt"
+                className="flex items-center gap-2 py-2 text-muted-foreground transition-colors hover:text-volt"
               >
                 <Mail className="h-4 w-4" /> samuelomoyeni.09@gmail.com
               </a>
@@ -124,12 +98,12 @@ export default function Footer() {
                 href="https://instagram.com/omoyeni_samuel"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-volt"
+                className="flex items-center gap-2 py-2 text-muted-foreground transition-colors hover:text-volt"
               >
                 <Instagram className="h-4 w-4" /> @omoyeni_samuel
               </a>
             </li>
-            <li className="flex items-center gap-2 text-muted-foreground">
+            <li className="flex items-center gap-2 py-2 text-muted-foreground">
               <MapPin className="h-4 w-4" /> Lagos, Nigeria
             </li>
           </ul>
@@ -139,10 +113,10 @@ export default function Footer() {
           <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Shop
           </h4>
-          <ul className="space-y-3 text-sm">
-            <li><a href="#collection" className="text-muted-foreground hover:text-foreground">Collection</a></li>
-            <li><a href="#tech" className="text-muted-foreground hover:text-foreground">Technology</a></li>
-            <li><a href="#home" className="text-muted-foreground hover:text-foreground">Back to top</a></li>
+          <ul className="text-sm">
+            <li><a href="#collection" className="inline-block py-2 text-muted-foreground hover:text-foreground">Collection</a></li>
+            <li><a href="#tech" className="inline-block py-2 text-muted-foreground hover:text-foreground">Technology</a></li>
+            <li><a href="#home" className="inline-block py-2 text-muted-foreground hover:text-foreground">Back to top</a></li>
           </ul>
         </div>
 
@@ -150,15 +124,15 @@ export default function Footer() {
           <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Follow
           </h4>
-          <ul className="space-y-3 text-sm">
-            <li><a href="https://instagram.com/omoyeni_samuel" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">Instagram</a></li>
-            <li><a href="https://wa.me/2348054965524" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">WhatsApp</a></li>
+          <ul className="text-sm">
+            <li><a href="https://instagram.com/omoyeni_samuel" target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-muted-foreground hover:text-foreground">Instagram</a></li>
+            <li><a href="https://wa.me/2348054965524" target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-muted-foreground hover:text-foreground">WhatsApp</a></li>
           </ul>
         </div>
       </div>
 
       {/* Bottom bar */}
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-border/60 py-8 text-sm text-muted-foreground sm:flex-row">
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-border/60 pb-24 pt-8 text-sm text-muted-foreground sm:flex-row sm:pb-8">
         <p>© {new Date().getFullYear()} VANTA Footwear. All rights reserved.</p>
         <p>
           Designed by{" "}

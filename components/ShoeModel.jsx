@@ -29,6 +29,7 @@ export default function ShoeModel({ model = "/models/shoe.glb", colorway, hide =
           return;
         }
         o.material = o.material.clone();
+        if (o.material.name === "logo2") o.material.map = null; // blank out the printed logo
         o.material.metalness = 0.15;
         o.material.roughness = 0.7;
         o.material.envMapIntensity = 0.55;
